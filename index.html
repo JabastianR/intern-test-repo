@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Study Planner</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <div>
+      <h1>Study Planner</h1>
+      <p class="today" id="todayLabel"></p>
+    </div>
+    <section class="stats" aria-label="Task summary">
+      <div class="stat"><span class="num" id="statTotal">0</span><span class="lbl">Total</span></div>
+      <div class="stat"><span class="num" id="statPending">0</span><span class="lbl">Pending</span></div>
+      <div class="stat"><span class="num" id="statDone">0</span><span class="lbl">Completed</span></div>
+    </section>
+    <div class="progress" role="progressbar" aria-label="Completion" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+  </header>
+
+  <main class="layout">
+    <aside class="panel subjects">
+      <h2>Subjects</h2>
+      <form id="subjectForm" autocomplete="off">
+        <label for="subjectName">New subject</label>
+        <input id="subjectName" type="text" maxlength="30" placeholder="e.g. Data Structures" required>
+        <div class="swatches" id="swatches" role="radiogroup" aria-label="Subject color"></div>
+        <button type="submit" class="btn">Add subject</button>
+      </form>
+      <ul class="subject-list" id="subjectList"></ul>
+    </aside>
+
+    <section class="panel tasks">
+      <h2>Tasks</h2>
+      <form id="taskForm" class="task-form" autocomplete="off">
+        <div class="field grow">
+          <label for="taskTitle">Task</label>
+          <input id="taskTitle" type="text" maxlength="120" placeholder="e.g. Solve 10 array problems" required>
+        </div>
+        <div class="field">
+          <label for="taskSubject">Subject</label>
+          <select id="taskSubject" required></select>
+        </div>
+        <div class="field">
+          <label for="taskDate">Date</label>
+          <input id="taskDate" type="date" required>
+        </div>
+        <button type="submit" class="btn" id="taskAddBtn">Add task</button>
+      </form>
+      <p class="hint" id="taskHint" hidden>Add a subject first, then you can create tasks for it.</p>
+
+      <div class="filters">
+        <div class="seg" id="scopeFilter" role="group" aria-label="Date filter">
+          <button type="button" data-scope="today" class="active">Today</button>
+          <button type="button" data-scope="all">All days</button>
+        </div>
+        <div class="seg" id="statusFilter" role="group" aria-label="Status filter">
+          <button type="button" data-status="all" class="active">All</button>
+          <button type="button" data-status="pending">Pending</button>
+          <button type="button" data-status="done">Completed</button>
+        </div>
+      </div>
+
+      <div id="taskList"></div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
